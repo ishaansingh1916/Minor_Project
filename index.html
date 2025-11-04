@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Crop Advisory System 🌾</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Smart Crop Advisory System 🌾</h1>
+      <div class="controls">
+        <button id="langToggle">Switch to Hindi</button>
+        <button id="voiceBtn" class="warn">🎙️ Start Voice</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card hero">
+      <div class="lead">
+        <h2>AI, Voice & Offline Crop Advisory</h2>
+        <p class="muted">
+          Real-time crop, soil, weather, pest, and market insights — powered by AI, voice assistant, and offline fallback.
+        </p>
+      </div>
+      <div>
+        <div class="pill" id="connectionPill">Offline</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>🌾 Crop Selection & Advisory</h3>
+      <form id="cropForm" class="grid">
+        <div>
+          <label for="location">State / UT</label>
+          <input id="location" type="text" placeholder="e.g., Punjab" required />
+        </div>
+        <div>
+          <label for="soilType">Soil Type</label>
+          <input id="soilType" type="text" placeholder="Sandy, Clay, Loam" required />
+        </div>
+        <div>
+          <label for="history">Previous Crops</label>
+          <input id="history" type="text" placeholder="Wheat, Rice" required />
+        </div>
+        <button type="submit" class="primary">Get Advice</button>
+      </form>
+      <div id="cropResult"></div>
+    </section>
+
+    <section class="card">
+      <h3>🌱 Soil Health & Fertilizer Guidance</h3>
+      <form id="soilForm" class="grid">
+        <input id="phLevel" type="number" step="0.1" placeholder="pH Level" required />
+        <input id="nitrogen" type="number" step="0.1" placeholder="Nitrogen (%)" required />
+        <input id="phosphorus" type="number" step="0.1" placeholder="Phosphorus (%)" required />
+        <button type="submit" class="primary">Get Recommendations</button>
+      </form>
+      <div id="soilResult"></div>
+    </section>
+
+    <section class="card">
+      <h3>🌦️ Weather Insights</h3>
+      <input id="cityInput" type="text" placeholder="Enter city (e.g., Delhi)" />
+      <button id="getWeatherBtn">Fetch Weather</button>
+      <div id="weatherData"></div>
+      <div id="weatherAlert" class="alert" style="display:none;"></div>
+    </section>
+
+    <section class="card">
+      <h3>🪰 Pest/Disease Detection</h3>
+      <input id="pestImage" type="file" accept="image/*" />
+      <button id="analyzeBtn">Analyze Image</button>
+      <div id="pestResult"></div>
+    </section>
+
+    <section class="card">
+      <h3>💰 Market Price Tracker</h3>
+      <select id="stateSelect"></select>
+      <button id="fetchPrices">Fetch Prices</button>
+      <table id="priceTable">
+        <thead>
+          <tr><th>Crop</th><th>Price (₹/kg)</th><th>State/UT</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>© 2025 Smart Crop Advisory | Built with ❤️ for Indian Farmers</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
